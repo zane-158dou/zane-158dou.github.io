@@ -1,38 +1,20 @@
-# 杨子敬 Zane Yang · 个人网站
+# 杨子敬 Zane Yang · 金融研究与数据分析
 
-**中文版：[https://zane-158dou.github.io/](https://zane-158dou.github.io/)**
+[中文主页](https://zane-158dou.github.io/) · [English](https://zane-158dou.github.io/en.html) · [实习与科研](https://zane-158dou.github.io/#experience)
 
-**English version: [https://zane-158dou.github.io/en.html](https://zane-158dou.github.io/en.html)**
+## 金融建模与 Python
 
-**实习与科研项目详情：[进入项目详情](https://zane-158dou.github.io/#work-detail)**
+- [游戏销量预测](https://zane-158dou.github.io/?course=python#modeling) 使用发行后评分进行历史销量估计。
+- [棕榈油期现套保](https://zane-158dou.github.io/?course=palm#modeling) 比较气候预警下的套保策略。
+- [A 股组合风险](https://zane-158dou.github.io/?course=risk#modeling) 以七种市场冲击情景比较期货和保护性看跌期权。
+- [双资产组合](https://zane-158dou.github.io/?course=weights#modeling) 调整持仓权重，观察有效前沿和风险收益。
 
-这是通过 GitHub Pages 发布的个人作品集，前端代码保存在本公开仓库中。直接打开上方公网链接即可访问和分享，无需下载文件或启动本地服务。
+## 按岗位浏览
 
-## 最新内容
+[行业投研](https://zane-158dou.github.io/?track=research#editions) · [财务分析](https://zane-158dou.github.io/?track=finance#editions) · [量化组合](https://zane-158dou.github.io/?track=quant#editions) · [商业数据](https://zane-158dou.github.io/?track=data#editions)
 
-- 华安证券研究所实习：半导体存储、公司深度研究、财务与估值及研究材料支持。
-- 科研项目一：加密 VC 全周期文献研究、理论映射与比较框架。
-- 科研项目二：加密 VC 链上行为、研究数据库及工具模块参与。
-- 原有商赛、建模与 18 件课程作业作品。
+中英文网页附 16 张中文作品选页和四份三页版中文作品集。课程模拟、竞赛情景和研究提案仅供学习交流。
 
-页面展示工作概述、研究方法和个人贡献。完整研究报告与原始资料可通过网站中的联系方式了解。
+## 本地预览
 
-## 网站代码
-
-- `index.html`：中文页面，包含样式和交互脚本。
-- `en.html`：完整英文页面，可通过页首语言按钮切换并保留当前项目。
-- `assets/profile.png`：用户提供的头像原图。
-- `.nojekyll`：保持静态文件直接发布。
-
-## 发布方式
-
-GitHub Pages 使用本仓库 `main` 分支的根目录。更新网站代码并提交到 `main` 后，GitHub 自动构建并发布到上方固定网址。
-
-## 手机访问与二维码
-
-同一网址会自动适配手机：紧凑首屏、折叠菜单、底部快捷栏和可展开的课程作品集，中英文均可使用。
-
-- [中文网页二维码 PNG](https://zane-158dou.github.io/assets/qr-zh.png) · [SVG](https://zane-158dou.github.io/assets/qr-zh.svg)
-- [English website QR PNG](https://zane-158dou.github.io/assets/qr-en.png) · [SVG](https://zane-158dou.github.io/assets/qr-en.svg)
-
-二维码直接编码公开网页地址，不依赖跳转服务。PNG 与 SVG 使用相同的二维码数据。
+在仓库根目录运行 `python -m http.server 8176 --bind 127.0.0.1`，访问 http://127.0.0.1:8176/ 。GitHub Pages 从 main 分支根目录发布。

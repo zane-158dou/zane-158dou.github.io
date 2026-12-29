@@ -1,10 +1,10 @@
 # 杨子敬 Zane Yang · 个人网站
 
-**中文版：[https://zijingy942-glitch.github.io/](https://zijingy942-glitch.github.io/)**
+**中文版：[https://zane-158dou.github.io/](https://zane-158dou.github.io/)**
 
-**English version: [https://zijingy942-glitch.github.io/en.html](https://zijingy942-glitch.github.io/en.html)**
+**English version: [https://zane-158dou.github.io/en.html](https://zane-158dou.github.io/en.html)**
 
-**实习与科研项目详情：[进入项目详情](https://zijingy942-glitch.github.io/#work-detail)**
+**实习与科研项目详情：[进入项目详情](https://zane-158dou.github.io/#work-detail)**
 
 这是通过 GitHub Pages 发布的个人作品集，前端代码保存在本公开仓库中。直接打开上方公网链接即可访问和分享，无需下载文件或启动本地服务。
 
@@ -32,7 +32,7 @@ GitHub Pages 使用本仓库 `main` 分支的根目录。更新网站代码并�
 
 同一网址会自动适配手机：紧凑首屏、折叠菜单、底部快捷栏和可展开的课程作品集，中英文均可使用。
 
-- [中文网页二维码 PNG](https://zijingy942-glitch.github.io/assets/qr-zh.png) · [SVG](https://zijingy942-glitch.github.io/assets/qr-zh.svg)
-- [English website QR PNG](https://zijingy942-glitch.github.io/assets/qr-en.png) · [SVG](https://zijingy942-glitch.github.io/assets/qr-en.svg)
+- [中文网页二维码 PNG](https://zane-158dou.github.io/assets/qr-zh.png) · [SVG](https://zane-158dou.github.io/assets/qr-zh.svg)
+- [English website QR PNG](https://zane-158dou.github.io/assets/qr-en.png) · [SVG](https://zane-158dou.github.io/assets/qr-en.svg)
 
 二维码直接编码公开网页地址，不依赖跳转服务。PNG 与 SVG 使用相同的二维码数据。

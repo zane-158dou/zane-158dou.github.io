@@ -11,7 +11,7 @@
 
 ## 华安证券研究实习
 
-[毛利率与存货转销](https://zane-158dou.github.io/#huaan) · [AI 服务器内存](https://zane-158dou.github.io/#huaan-memory) · [稀土收入分类](https://zane-158dou.github.io/#huaan-metals) · [English](https://zane-158dou.github.io/en.html#huaan)
+[存储产业链与晶圆良率](https://zane-158dou.github.io/#huaan-chain) · [长鑫科技收入拆解](https://zane-158dou.github.io/#huaan-cxmt) · [毛利率与存货转销](https://zane-158dou.github.io/#huaan) · [AI 服务器内存](https://zane-158dou.github.io/#huaan-memory) · [稀土收入分类](https://zane-158dou.github.io/#huaan-metals) · [English](https://zane-158dou.github.io/en.html#huaan)
 
 个人复盘以公开招股书、年报和假设配置为例。网页附公开披露页码。
 

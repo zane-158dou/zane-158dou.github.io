@@ -90,3 +90,49 @@
   .ha-rate{gap:4px}
   .ha-stack{font-size:12px}
 }
+
+.ha-dies,.ha-control,.ha-product>div:first-child,.ha-pick{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ha-dies{justify-content:flex-start;gap:6%;margin:0 0 18px}
+.ha-dies svg{width:37%;max-width:155px;flex-shrink:0}
+.ha-dies small{letter-spacing:.05em}
+.ha-dies output{display:block;line-height:1.35;font-size:clamp(24px,2.6vw,36px);color:var(--navy)}
+#ha-study .ha-dies p{margin:0}
+.ha-control{font-weight:600}
+#ha-yield{display:block;accent-color:var(--green);width:100%;margin:0 0 8px;height:32px;cursor:pointer}
+.ha-pick{gap:3px;border-radius:6px;padding:3px;background:#e7efeb}
+.ha-pick button{border-radius:4px;text-align:center;flex:1;padding:7px 12px;font-size:14px;white-space:nowrap}
+.ha-pick [aria-pressed=true]{background:var(--green);color:white;font-weight:bold}
+#ha-bars{margin-top:18px}
+.ha-product{margin:14px 0}
+.ha-product>div:nth-child(2){margin:6px 0;height:12px;background:#edf2ef}
+.ha-product i{display:block;height:100%;background:var(--navy)}
+.ha-product+.ha-product i{background:var(--green)}
+#ha-study .ha-product p{margin:0}
+@media(max-width:620px){
+  #huaan .tabs{justify-content:flex-start;gap:0 18px}
+  #huaan .tabs button{padding:9px 0}
+  .ha-pick button{padding:9px 8px;font-size:13px}
+  #ha-study .ha-figure{min-width:0}
+}
+@media(max-width:360px){
+  .ha-pick button{font-size:12px;padding:9px 5px}
+  #huaan .tabs{gap:0 14px}
+}
+
+#ha-study{row-gap:22px}
+.ha-deeper{grid-column:1/-1;border-top:1px solid #c3d2cd}
+.ha-deeper button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 0 0;font-weight:bold;color:var(--green)}
+.ha-deeper button:after{content:'+';font:24px Georgia}
+.ha-deeper button[aria-expanded=true]:after{content:'−'}
+#ha-notes:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:20px 0 0}
+#ha-notes p{margin:8px 0 0;line-height:1.8;font-size:14px}
+#ha-notes .ha-ref{margin-top:8px}
+#ha-notes .ha-ref:empty{display:none}
+@media(max-width:760px){
+  #ha-notes:not([hidden]){grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:545px){
+  #huaan .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:0 5px}
+  #huaan .tabs button{grid-column:span 2;text-align:center;letter-spacing:-.015em}
+  #huaan .tabs button:nth-child(-n+2){grid-column:span 3}
+}

@@ -9,6 +9,12 @@
 - [A 股组合风险](https://zane-158dou.github.io/?course=risk#modeling) 以七种市场冲击情景比较期货和保护性看跌期权。
 - [双资产组合](https://zane-158dou.github.io/?course=weights#modeling) 调整持仓权重，观察有效前沿和风险收益。
 
+## 华安证券研究实习
+
+[毛利率与存货转销](https://zane-158dou.github.io/#huaan) · [AI 服务器内存](https://zane-158dou.github.io/#huaan-memory) · [稀土收入分类](https://zane-158dou.github.io/#huaan-metals) · [English](https://zane-158dou.github.io/en.html#huaan)
+
+个人复盘以公开招股书、年报和假设配置为例。网页附公开披露页码。
+
 ## 按岗位浏览
 
 [行业投研](https://zane-158dou.github.io/?track=research#editions) · [财务分析](https://zane-158dou.github.io/?track=finance#editions) · [量化组合](https://zane-158dou.github.io/?track=quant#editions) · [商业数据](https://zane-158dou.github.io/?track=data#editions)

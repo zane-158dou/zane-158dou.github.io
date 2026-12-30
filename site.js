@@ -13,6 +13,11 @@ const line=(v1,v2,yrs,lo,hi,labels)=>`<div class="legend">● ${labels[0]}　 <s
 const bank=()=>line([.953,.996,.914,.817,.752],[.534,.573,.598,.604,.638],[2020,2021,2022,2023,2024],.45,1.04,en?['ICBC','Bank of Qingdao']:['工商银行','青岛银行'])
 const bars=(labels,vs,unit='%',scale=Math.max(...vs.map(Math.abs)))=>`<div class="bars">${labels.map((s,i)=>`<div>${s}<b>${vs[i]}${unit}</b><div class="track"><i style="width:${Math.abs(vs[i])/scale*100}%;background:${vs[i]<0?'#b35732':'#087568'}"></i></div></div>`).join('')}</div>`
 function exhibit(i){
+if(i===12){
+ const gains=[-0.0377,0.0361,0.1169,0.1554]
+ return `<small>${L('各年 MSPE 相对改善率 · 正值表示误差下降','Annual MSPE reduction · positive means lower error')}</small>
+ <div class="diverge">${gains.map((v,j)=>`<div>${2019+j}<span><i style="width:${Math.abs(v)*300}%;${v<0?'right:50%;background:#b35732':'left:50%'}"></i></span><b style="width:6em">${v>0?'+':''}${v.toFixed(4)}%</b></div>`).join('')}</div>`
+}
 if(i===2)return bank()
 if(i===3)return line([28.69,31.47,31.90],[31.64,30.28,30.35],['FY23','FY24','FY25'],28,32.5,['F&N','Nestlé Malaysia'])
 if(i===5)return '<small>'+L('预警期方差降幅','Variance reduction · alerts')+'</small>'+bars(en?['1:1 hedge','Rolling OLS','Climate OLS']:['一比一套保','常规滚动 OLS','气候条件 OLS'],[9.3401,43.0457,42.7720])
@@ -61,7 +66,7 @@ function otherPage(key){
 }
 function openCase(i){
 let [cat,t,m,s,d,limit,code]=rows[i-1];sync(keys[i-1])
-modal(`<small>${cat}　/　${code}</small><h2>${t}</h2><p>${s}</p>${[13,5,6,1].includes(i)?`<button class="labgo" onclick="dialog.close();choose(${[13,5,6,1].indexOf(i)},true);mRoot.scrollIntoView()">${L('打开交互模型','Open interactive model')} ↗</button>`:''}<div class="art">${exhibit(i)}</div>${i===13?L('单位为百万份，横条显示记录数','Millions of units · bars show record counts'):''}<b>${L('方法与分工','Method & contribution')}</b><p>${d}</p><b>${L('结论边界','Scope')}</b><p>${limit}</p>${pdf(pad(i),L('阅读作品选页 · PDF','Read one-page study · Chinese PDF'))} <a class="other" href="${otherPage(keys[i-1])}">${en?'中文':'EN'} ↗</a>`)}
+modal(`<small>${cat}　/　${code}</small><h2>${t}</h2><p>${s}</p>${[13,5,6,1].includes(i)?`<button class="labgo" onclick="dialog.close();choose(${[13,5,6,1].indexOf(i)},true);mRoot.scrollIntoView()">${L('打开交互模型','Open interactive model')} ↗</button>`:''}<div class="art">${exhibit(i)}</div>${i===13?L('单位为百万份，横条显示记录数','Millions of units · bars show record counts'):''}<b>${L('方法与分工','Method & contribution')}</b><p>${d}</p><b>${L('结论边界','Scope')}</b><p>${limit}</p>${i===12?`<p><small>${L('数据取自 Ltifi 等（2026）。图表来自含 AI 辅助内容的研究练习，PDF 仅展示个人提案。','Data from Ltifi et al. (2026). Figures come from an AI-assisted study exercise. The PDF covers my proposal only.')} <a href="https://doi.org/10.5281/zenodo.21592983">Zenodo ↗</a></small></p>`:''}${pdf(pad(i),L('阅读作品选页 · PDF','Read one-page study · Chinese PDF'))} <a class="other" href="${otherPage(keys[i-1])}">${en?'中文':'EN'} ↗</a>`)}
 function demo(){modal(`<small>${L('虚构对话 · 流程示意','Fictional dialogue · Prototype')}</small><h2>${L('谁喜欢咖啡？','Who likes coffee?')}</h2><p>${L('送礼人：“我喜欢咖啡。”','Giver: “I love coffee.”')}</p><p>${L('收礼人：“最近每周都去徒步。”','Recipient: “I hike every weekend.”')}</p><p id="gift">${L('待核验推荐：咖啡豆','Unverified suggestion: coffee beans')}</p><button class="primary" onclick="$('#gift').textContent=this.dataset.text;this.hidden=true" data-text="${L('咖啡偏好来自送礼人。改为询问收礼人是否需要徒步装备。','Coffee belongs to the giver. Ask the recipient whether they need hiking gear.')}">${L('核对原话','Check attribution')}</button>`)}
 
 let test=0

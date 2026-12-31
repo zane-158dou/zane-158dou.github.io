@@ -99,29 +99,47 @@
     choose('density',i=>{density=[8,16][i];render()})
     render()
   }
-  function products() {
+  let metric = params.get('metric')==='growth' ? 1 : 0
+  function products(){
     return controlGroup(en?['Added revenue','Growth rate']:['新增收入','收入增速'],L('产品比较指标','Comparison metric'),'metric')+
       '<div id="ha-bars" aria-live="polite"></div>'
   }
-  function bindProducts() {
-    // The filing lists annual revenues in RMB 10,000.
-    const amounts=[[317397.33,1953128.56],[1979825.86,4070354.50]]
-    const money=n=>(n/(en?100000:10000)).toFixed(2)
-    function render(i) {
-      const values=amounts.map(([a,b])=>i?(b/a-1)*100:b-a)
-      const unit=i?'%':L('亿元','RMB bn')
-      panel.querySelector('#ha-bars').innerHTML=`
-        <div class="ha-year"><b>2025 / 2024</b><span>${unit}</span></div>
-        ${values.map((v,j)=>`<div class="ha-product">
-          <div><strong>${['DDR','LPDDR'][j]}</strong><strong>+${i?v.toFixed(2)+'%':money(v)}</strong></div>
-          <div aria-hidden="true"><i style="width:${100*v/Math.max(...values)}%"></i></div>
-          <p>${amounts[j].map(money).join(' → ')} ${L('亿元','RMB bn')}</p>
-        </div>`).join('')}
-        <p>${i?L('同比增速 = 新增收入 ÷ 上年收入','Growth = increase ÷ prior-year revenue'):L('新增收入 = 本年收入 − 上年收入','Increase = current revenue − prior-year revenue')}</p>
-        <p>${L('按原始金额计算，各项显示值独立保留两位小数。','Figures are rounded after calculation.')}</p>`
-    }
-    choose('metric',render)
-    render(0)
+  const hero=document.getElementById('hero-chart')
+  hero.innerHTML=products().replace('id="ha-bars"','id="overview"')
+  const amounts=[[317397.33,1953128.56],[1979825.86,4070354.50]]
+  const money=n=>(n/(en?100000:10000)).toFixed(2)
+  function renderMetric(){
+    const values=amounts.map(([a,b])=>metric?(b/a-1)*100:b-a)
+    const unit=metric?'%':L('亿元','RMB bn')
+    const bars=values.map((v,j)=>`<div class="ha-product">
+      <div><strong>${['DDR','LPDDR'][j]}</strong><strong>+${metric?v.toFixed(2)+'%':money(v)}</strong></div>
+      <div aria-hidden="true"><i style="width:${100*v/Math.max(...values)}%"></i></div>
+      <p>${amounts[j].map(money).join(' → ')} ${L('亿元','RMB bn')}</p>
+    </div>`).join('')
+    const note=metric?L('DDR 增速更快。切换到新增收入，看看上年基数如何改变排名。','DDR grew faster. Compare the absolute gains to see how the starting point matters.'):
+      L('DDR 增速更快，但 LPDDR 上年基数更大，新增收入多出 <strong>45.48 亿元</strong>。','DDR grew faster. From a larger base, LPDDR added <strong>RMB 4.55 billion</strong> more revenue.')
+    const output=panel.querySelector('#ha-bars')
+    if(output)output.innerHTML=`<div class="ha-year"><b>2025 / 2024</b><span>${unit}</span></div>${bars}
+      <p>${metric?L('同比增速 = 新增收入 ÷ 上年收入','Growth = increase ÷ prior-year revenue'):L('新增收入 = 本年收入 − 上年收入','Increase = current revenue − prior-year revenue')}</p>
+      <p>${L('按原始金额计算，各项显示值独立保留两位小数。','Figures are rounded after calculation.')}</p>`
+    hero.querySelector('#overview').innerHTML=`<div class="unit">${metric?L('同比增长','Year over year'):unit}</div>${bars}<p>${note}</p>`
+    document.querySelectorAll('[data-pick="metric"]').forEach(group=>{
+      Array.from(group.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===metric)))
+    })
+  }
+  function setMetric(i){
+    metric=i
+    const url=new URL(location.href)
+    if(i)url.searchParams.set('metric','growth')
+    else url.searchParams.delete('metric')
+    history.replaceState(history.state,'',url)
+    renderMetric()
+  }
+  hero.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>setMetric(i))
+  renderMetric()
+  function bindProducts(){
+    choose('metric',setMetric)
+    renderMetric()
   }
   function studyNotes(i) {
     const filing='2026-07-22/1225435990'
@@ -231,9 +249,9 @@
   }
   showCase(params.get('project')==='huaan' ? 0 : 3)
   openAnchor()
-  window.addEventListener('hashchange',openAnchor)
+  window.addEventListener('hashchange',()=>{if(!dialog.open)openAnchor()})
   document.querySelectorAll('.ha-intro').forEach(a=>a.addEventListener('click',()=>{
     entry.open=true
-    showCase(anchors.indexOf(a.hash.slice(1)))
+    if(location.hash===a.hash)openAnchor()
   }))
 })()
